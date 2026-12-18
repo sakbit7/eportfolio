@@ -1,0 +1,190 @@
+/* Theme colours as custom properties */
+:root {
+  --ink: #0e1b2c;
+  --muted: #55657a;
+  --brand: #2f5bff;
+  --brand-soft: #e8eeff;
+  --line: #d3dbe5;
+  --page: #f4f6f9;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+}
+
+/* Header and navigation */
+.hero {
+  background: var(--ink);
+  color: #fff;
+  padding: 3.5rem 0;
+}
+
+.hero h1 {
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+}
+
+.hero .lead {
+  color: #b8c6dc;
+  margin-bottom: 0;
+}
+
+.site-nav {
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus {
+  color: var(--brand);
+}
+
+/* Sections */
+.portfolio-section {
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 70px;
+}
+
+.portfolio-section:last-of-type {
+  border-bottom: 0;
+}
+
+.portfolio-section h2 {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.portfolio-section h3 {
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin: 1.5rem 0 0.75rem;
+}
+
+code {
+  background: var(--brand-soft);
+  color: var(--ink);
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+.how {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-left: 4px solid var(--brand);
+  border-radius: 0 4px 4px 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.demo-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+/* Full stack layer buttons */
+.layer-btn.active {
+  background: var(--brand);
+  color: #fff;
+}
+
+.layer-box {
+  min-height: 90px;
+  padding: 1rem;
+  background: #fff;
+  border: 1px dashed var(--brand);
+  border-radius: 6px;
+}
+
+.flow li {
+  padding: 0.4rem 0.75rem;
+  margin-bottom: 0.35rem;
+  background: var(--page);
+  border-left: 4px solid var(--line);
+  border-radius: 0 4px 4px 0;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.flow li.front  { border-left-color: var(--brand); }
+.flow li.back   { border-left-color: #0e8a6b; }
+.flow li.data   { border-left-color: #b4620a; }
+.flow li.error  { border-left-color: #b42318; color: #b42318; }
+
+/* Flexbox demo */
+.flex-stage {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  background: var(--brand-soft);
+  border: 1px dashed var(--brand);
+  border-radius: 6px;
+}
+
+.box {
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  padding: 1rem 1.4rem;
+  border-radius: 6px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(14, 27, 44, 0.2);
+}
+
+.code-out {
+  background: var(--ink);
+  color: #dbe6ff;
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  margin-bottom: 0;
+  overflow-x: auto;
+}
+
+.code-out code {
+  background: none;
+  color: inherit;
+  padding: 0;
+}
+
+/* To-do list */
+#todo-list .done label {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+#todo-list label {
+  flex: 1;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--ink);
+  color: #b8c6dc;
+  padding: 1.5rem 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .box { transition: none; }
+  .box:hover { transform: none; }
+}

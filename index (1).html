@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ePortfolio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero text-center">
+    <div class="container">
+      <h1>Full stack ePortfolio</h1>
+      <p class="lead">Assignment 1 by Sakshyam Shrestha</p>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-md sticky-top site-nav">
+    <div class="container">
+      <a class="navbar-brand" href="#top">ePortfolio</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#fullstack">Full stack</a></li>
+          <li class="nav-item"><a class="nav-link" href="#html">HTML</a></li>
+          <li class="nav-item"><a class="nav-link" href="#css">CSS</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bootstrap">Bootstrap</a></li>
+          <li class="nav-item"><a class="nav-link" href="#javascript">JavaScript</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container" id="top">
+
+    <!-- 1. FULL STACK -->
+    <section id="fullstack" class="portfolio-section">
+      <h2>1. What is full stack development?</h2>
+      <p>Full stack development means building every layer of a web application: the interface the user sees, the server that applies the rules, and the database that stores the data. A full stack developer can follow one feature from a button click to a saved record and back again.</p>
+
+      <h3>Three layers</h3>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-outline-primary layer-btn" data-layer="frontend">Front end</button>
+        <button class="btn btn-outline-primary layer-btn" data-layer="backend">Back end</button>
+        <button class="btn btn-outline-primary layer-btn" data-layer="database">Database</button>
+      </div>
+      <div class="layer-box mt-3" id="layer-box" aria-live="polite">
+        <p class="mb-0 text-secondary">Click a layer to see what it does.</p>
+      </div>
+
+      <h3 class="mt-4">Demo: send a request through the stack</h3>
+      <div class="demo-card">
+        <div class="input-group mb-3">
+          <input type="text" id="task-input" class="form-control" placeholder="Type a task, then press Send" aria-label="Task">
+          <button class="btn btn-primary" id="send-btn">Send</button>
+        </div>
+        <ol class="flow list-unstyled" id="flow"></ol>
+      </div>
+      <p class="how">How it works: the button handler (front end) builds a request, a function pretending to be the server validates it, and an array pretending to be the database stores it. Each step is written to the list above.</p>
+    </section>
+
+    <!-- 2. HTML -->
+    <section id="html" class="portfolio-section">
+      <h2>2. HTML</h2>
+      <p>HTML gives a page its structure and meaning. I use semantic elements such as <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code> and <code>footer</code> so that browsers, search engines and screen readers understand the page.</p>
+
+      <h3>Demo: an accessible form</h3>
+      <div class="demo-card">
+        <form id="signup-form" novalidate>
+          <fieldset>
+            <legend class="h6">Join the coding club</legend>
+            <div class="mb-3">
+              <label for="name" class="form-label">Full name</label>
+              <input type="text" id="name" class="form-control" required minlength="2">
+              <div class="invalid-feedback">Enter at least 2 characters.</div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" id="email" class="form-control" required>
+              <div class="invalid-feedback">Enter a valid email address.</div>
+            </div>
+            <div class="mb-3">
+              <label for="level" class="form-label">Experience</label>
+              <select id="level" class="form-select" required>
+                <option value="">Choose one</option>
+                <option>Beginner</option>
+                <option>Intermediate</option>
+              </select>
+              <div class="invalid-feedback">Choose your experience level.</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </fieldset>
+        </form>
+        <div id="form-result" class="alert alert-success mt-3 d-none" role="status"></div>
+      </div>
+      <p class="how">How it works: every input has a <code>label</code> linked with <code>for</code> and <code>id</code>. The attributes <code>type="email"</code>, <code>required</code> and <code>minlength</code> describe the rules, and JavaScript checks them with <code>checkValidity()</code> before showing the result.</p>
+    </section>
+
+    <!-- 3. CSS -->
+    <section id="css" class="portfolio-section">
+      <h2>3. CSS</h2>
+      <p>CSS controls how HTML looks and adapts to different screens. I use flexbox for rows and columns, custom properties for colours, and transitions for small interactions.</p>
+
+      <h3>Demo: flexbox controls</h3>
+      <div class="demo-card">
+        <div class="row g-3 mb-3">
+          <div class="col-12 col-sm-6">
+            <label for="justify" class="form-label">justify-content</label>
+            <select id="justify" class="form-select">
+              <option>flex-start</option>
+              <option>center</option>
+              <option>flex-end</option>
+              <option selected>space-between</option>
+              <option>space-around</option>
+            </select>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label for="gap" class="form-label">gap: <span id="gap-out">10</span>px</label>
+            <input type="range" id="gap" class="form-range" min="0" max="40" value="10">
+          </div>
+        </div>
+        <div class="flex-stage" id="flex-stage">
+          <div class="box">1</div>
+          <div class="box">2</div>
+          <div class="box">3</div>
+        </div>
+        <pre class="code-out mt-3"><code id="css-code"></code></pre>
+      </div>
+      <p class="how">How it works: the select and slider change <code>justify-content</code> and <code>gap</code> on the stage with JavaScript, and the CSS shown under the boxes updates to match. The theme colours in <code>style.css</code> are custom properties declared on <code>:root</code>.</p>
+    </section>
+
+    <!-- 4. BOOTSTRAP -->
+    <section id="bootstrap" class="portfolio-section">
+      <h2>4. Bootstrap framework</h2>
+      <p>Bootstrap is a CSS and JavaScript framework with a responsive 12-column grid and ready-made components. It lets me build a consistent, mobile-friendly layout quickly using class names.</p>
+
+      <h3>Demo: grid, cards, modal and alert</h3>
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h4 class="h5 card-title">Responsive grid</h4>
+              <p class="card-text">These cards stack on a phone and sit three across on a desktop using <code>col-12 col-md-4</code>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h4 class="h5 card-title">Components</h4>
+              <p class="card-text">Navbar, cards, buttons, modals and alerts are built from classes, with no extra CSS.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-md-4">
+          <div class="card h-100">
+            <div class="card-body">
+              <h4 class="h5 card-title">Utilities</h4>
+              <p class="card-text">Spacing like <code>mt-3</code> and <code>gap-2</code> replaces many small CSS rules.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mt-3">
+        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#infoModal">Open modal</button>
+        <button class="btn btn-outline-success" id="alert-btn">Show alert</button>
+      </div>
+      <div id="alert-area" class="mt-3"></div>
+
+      <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h4 class="modal-title h5" id="infoModalLabel">A Bootstrap modal</h4>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">This modal opens with only <code>data-bs-toggle="modal"</code>. I did not write any JavaScript for it.</div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="how">How it works: Bootstrap's JavaScript reads the <code>data-bs-*</code> attributes. The alert button is the only part that uses my own script, and it adds a dismissible alert to the page.</p>
+    </section>
+
+    <!-- 5. JAVASCRIPT -->
+    <section id="javascript" class="portfolio-section">
+      <h2>5. JavaScript</h2>
+      <p>JavaScript makes the page respond. I keep my data in variables or arrays, change it in event handlers, and redraw the page from that data.</p>
+
+      <h3>Demo: a study to-do list</h3>
+      <div class="demo-card">
+        <form id="todo-form" class="input-group mb-2">
+          <input type="text" id="todo-input" class="form-control" placeholder="Add a task" aria-label="New task" maxlength="60">
+          <button class="btn btn-primary" type="submit">Add</button>
+        </form>
+        <p class="text-danger small mb-2" id="todo-error" role="alert"></p>
+        <ul class="list-group" id="todo-list"></ul>
+        <p class="small text-secondary mt-2 mb-0" id="todo-stats"></p>
+      </div>
+      <p class="how">How it works: tasks live in the <code>todos</code> array. Adding, ticking and deleting change the array, then <code>renderTodos()</code> redraws the list and updates the counts. Empty or repeated tasks show an error message instead.</p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer text-center">
+    <div class="container">
+      <small>&copy; 2026 Sakshyam Shrestha. Full stack ePortfolio, Assignment 1.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
